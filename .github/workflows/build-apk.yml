@@ -5,6 +5,9 @@ on:
   push:
     paths:
       - 'android/**'
+      - 'index.html'
+      - 'worker.js'
+      - 'manifest.webmanifest'
       - '.github/workflows/build-apk.yml'
 
 jobs:
