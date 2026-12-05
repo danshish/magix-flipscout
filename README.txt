@@ -1,4 +1,4 @@
-MAGIX FlipScout v0.4.0
+MAGIX FlipScout v0.4.1 (development)
 
 Frontend: GitHub Pages / installable PWA.
 Live eBay UK search: Cloudflare Worker proxy using the official eBay Buy Browse API.
@@ -19,3 +19,13 @@ DATA LIMITS
 This integration returns current active fixed-price eBay UK listings, not sold/completed prices. It does not claim to calculate verified resale value or net profit from active asking prices. eBay API access is subject to developer approval, API terms and quotas.
 Facebook Marketplace, Vinted and Gumtree should only be integrated through an approved partner/API or authorised feed; this app does not scrape or bypass access controls.
 The existing custom HTTPS JSON feed connector remains available. Expected format: array or {deals:[...]} or {items:[...]}; each item should include title, price and resale_value.
+
+
+DEAL SCORING (v0.4.1 development)
+The profit calculator and authorised JSON feed scanner estimate net profit, ROI and sale margin, then assign a 0–100 deal score. The score is a screening aid, not a guarantee. Feed listings must include a resale_value estimate; fees, postage and other_costs should be supplied where known. The estimate is only as reliable as the supplied figures. Check completed/sold prices and the actual marketplace fees before buying.
+
+MARKETPLACE STATUS
+All eight marketplace buttons are manual search shortcuts. Only the eBay Browse API connector has been prepared for live API use, and it remains inactive until eBay production access is approved and the Cloudflare Worker is deployed. The other seven marketplaces are not live-connected.
+
+APK BUILDS
+GitHub Actions now runs when android/, index.html, worker.js, manifest.webmanifest or the workflow changes. The Android package is a WebView wrapper around the hosted app; an internet connection is required to load the hosted interface and feeds.
