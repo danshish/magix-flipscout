@@ -4,6 +4,12 @@ Target: FlipScout v0.4.x, Android-first, GBP, £50 starter budget.
 
 ## Current implementation
 
+- Deal scoring is now built into the profit calculator and authorised-feed scanner. It estimates net profit, return on buy cost (ROI), sale margin and a 0–100 score using the supplied resale estimate, fees and postage.
+- Feed matches are sorted by score and require a resale estimate; the UI labels the result as an estimate, not verified sold-price evidence.
+- The settings screen now distinguishes eBay approval/deployment pending from the seven marketplaces that currently have manual search only.
+- The eBay Worker CORS policy now permits the hosted FlipScout origin rather than every website. Add Cloudflare rate limiting before public/high-volume use.
+- GitHub Actions now rebuilds the APK when the web app, Worker or manifest changes.
+
 - The Android app is a lightweight WebView shell that loads the hosted GitHub Pages app. It therefore needs an internet connection to load the app and marketplace results.
 - The web app includes a manual search shortcut for all eight requested marketplaces: eBay, Facebook Marketplace, Vinted, Gumtree, Etsy, Amazon, OnBuy and Shpock.
 - eBay UK has a Cloudflare Worker connector prepared for the official eBay Buy Browse API. It requires an eBay developer application with production Browse API access and Worker secrets.
@@ -24,6 +30,8 @@ Target: FlipScout v0.4.x, Android-first, GBP, £50 starter budget.
 | Shpock | Written-authorised partner API/feed | Manual search link only; access to confirm |
 
 ## Delivery sequence
+
+0. Implement and validate the deal scoring and connection-status UI (completed in this update).
 
 1. Finish eBay UK sandbox and production approval; deploy the Worker with secrets stored as Worker secrets, never in the app or repository.
 2. Add server-side request validation, rate limiting, caching, monitoring and an allowlist for the app's API endpoints before public use.
