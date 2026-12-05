@@ -28,6 +28,21 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: gradle --no-daemon assembleDebug
+      - name: Verify APK package and signature
+        working-directory: android
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          test -s "$APK"
+          SIZE=$(stat -c%s "$APK")
+          echo "APK size: ${SIZE} bytes"
+          test "$SIZE" -gt 8000
+          SDK_TOOLS="${ANDROID_HOME}/build-tools"
+          APKSIGNER=$(find "$SDK_TOOLS" -name apksigner -type f | sort -V | tail -n 1)
+          AAPT=$(find "$SDK_TOOLS" -name aapt -type f | sort -V | tail -n 1)
+          test -n "$APKSIGNER"
+          test -n "$AAPT"
+          "$APKSIGNER" verify --verbose "$APK"
+          "$AAPT" dump badging "$APK" | grep -E "package: name='com.magix.flipscout'|sdkVersion:'23'"
       - name: Upload APK
         id: upload-apk
         uses: actions/upload-artifact@v4
