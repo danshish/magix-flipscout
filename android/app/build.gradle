@@ -2,6 +2,7 @@ plugins {
     id 'com.android.application'
 }
 
+// FlipScout v0.4.1: build output is signature-verified in GitHub Actions.
 android {
     namespace 'com.magix.flipscout'
     compileSdk 35
