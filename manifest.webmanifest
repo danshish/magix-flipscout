@@ -1,9 +1,19 @@
 {
+  "id": "./",
   "name": "MAGIX FlipScout",
   "short_name": "FlipScout",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0b0e0c",
   "theme_color": "#0b0e0c",
-  "description": "Find resale deals, calculate profit and track flips."
+  "description": "Find resale deals, calculate profit and track flips.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
 }
