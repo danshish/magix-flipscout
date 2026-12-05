@@ -1,9 +1,21 @@
-MAGIX FlipScout v0.3.0
+MAGIX FlipScout v0.4.0
 
-Install: host these files on HTTPS, open the site in Chrome on Android, then choose Install app / Add to Home screen.
+Frontend: GitHub Pages / installable PWA.
+Live eBay UK search: Cloudflare Worker proxy using the official eBay Buy Browse API.
+Other feeds: existing authorised HTTPS JSON feed connector remains available.
 
-Includes graphite/green/orange redesign, Auto Hunt scanner controls, authorised HTTPS JSON feed connection, max buy price and minimum net profit filters, interval scans while app is open, profit calculator, watchlist, budget and marketplace search launchers.
+DEPLOY THE EBAY CONNECTION
+1. Create an eBay developer account and an Application access key (Client ID and Client Secret). Enable Buy Browse API access for production.
+2. Create a Cloudflare Worker.
+3. Paste the contents of worker.js into the Worker editor and deploy it.
+4. In Worker Settings > Variables and Secrets, add EBAY_CLIENT_ID and EBAY_CLIENT_SECRET as Secrets.
+5. In FlipScout > Settings, paste the Worker URL into "eBay API Worker URL" and save.
+6. Open Auto Hunt, enter a search term and tap "Find live eBay listings".
 
-Feed format: JSON array or {deals:[...]} or {items:[...]}. Each listing needs title, price, resale_value. Optional: id, url, source, category, fees, postage, other_costs. Optional Bearer token is sent in Authorization header. Net profit = resale_value - price - fees - postage - other_costs.
+SECURITY
+The eBay client secret stays in Cloudflare Worker secrets and is never placed in the app. Do not paste API secrets into GitHub or the app. The Worker exposes read-only search results and uses eBay OAuth client credentials. Apply Cloudflare rate limiting before public/high-volume use.
 
-Important: PWA, not a compiled APK. No live marketplace feed is bundled. Use a source you own or are authorised to access. No marketplace scraping or bypassing access controls. Background scans are not guaranteed when closed; reliable 24/7 alerts need a hosted backend and push service.
+DATA LIMITS
+This integration returns current active fixed-price eBay UK listings, not sold/completed prices. It does not claim to calculate verified resale value or net profit from active asking prices. eBay API access is subject to developer approval, API terms and quotas.
+Facebook Marketplace, Vinted and Gumtree should only be integrated through an approved partner/API or authorised feed; this app does not scrape or bypass access controls.
+The existing custom HTTPS JSON feed connector remains available. Expected format: array or {deals:[...]} or {items:[...]}; each item should include title, price and resale_value.
